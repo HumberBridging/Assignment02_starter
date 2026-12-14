@@ -150,7 +150,9 @@ couples your API contract to your schema.
 | Invalid input or a broken business rule | `400 Bad Request` + `ValidationProblemDetails` |
 | Conflict with existing state | `409 Conflict` + `ProblemDetails` |
 
-`EmployeeController` is a complete worked example of all of the above.
+`EmployeeController` is a complete worked example of all of the above except `409`, which
+the employee endpoints never need. For a conflict, return
+`Conflict(new ProblemDetails { Title = "...", Status = StatusCodes.Status409Conflict })`.
 
 **Validation precedence.** A single request can break several rules at once, but only one
 status code comes back. Run your checks in this order:
@@ -185,6 +187,10 @@ Before you zip:
 dotnet build      # must succeed with no errors
 dotnet test       # must pass
 ```
+
+Then run the self-check Postman suite in `postman/` against your running API — see
+[postman/README.md](postman/README.md). It checks every requirement in the brief, and
+catches contract mistakes that your own tests will not.
 
 Exclude `bin/`, `obj/` and `.vs/` from your ZIP — `.gitignore` already excludes them from
 source control. Name the ZIP as specified in the assignment brief.
